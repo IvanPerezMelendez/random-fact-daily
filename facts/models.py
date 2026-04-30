@@ -88,6 +88,10 @@ class Fact(models.Model):
         if fact_count == 0:
             cls.reset_all_facts()
             facts = cls.objects.filter(status=FactStatus.NOT_VISITED)
+            fact_count = facts.count()
+
+        if fact_count == 0:
+            return None
 
         rng = random.Random(num_date)
         choice = rng.choice(range(fact_count))
